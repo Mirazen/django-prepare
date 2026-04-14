@@ -8,7 +8,7 @@ class Order(models.Model):
         ("complete", "Завершен"),
         ("cancelled", "Отменен"),
     ]
-    order_number = models.SmallIntegerField(unique=True, verbose_name="Номер заказа")
+    order_number = models.PositiveIntegerField(unique=True, verbose_name="Номер заказа")
     order_date = models.DateField(verbose_name="Дата заказа")
     delivery_date = models.DateField(verbose_name="Дата доставки")
     pickup_point = models.ForeignKey(
@@ -18,6 +18,7 @@ class Order(models.Model):
         CustomUser, on_delete=models.CASCADE, verbose_name="ФИО пользователя"
     )
     pickup_code = models.IntegerField(verbose_name="Код получения")
+    articles = models.CharField(max_length=255, verbose_name="Артикулы заказа", default="")
     status = models.CharField(
         max_length=40, choices=STATUS_UNITS, verbose_name="Статус заказа"
     )

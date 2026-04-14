@@ -4,7 +4,7 @@ from django.db import models
 class Product(models.Model):
     article = models.CharField(max_length=100, verbose_name="Артикул")
     name = models.CharField(max_length=200, verbose_name="Название")
-    price = models.IntegerField(verbose_name="Цена")
+    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
     provider = models.ForeignKey(
         "Provider", on_delete=models.CASCADE, verbose_name="Поставщик"
     )
