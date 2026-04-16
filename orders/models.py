@@ -18,7 +18,9 @@ class Order(models.Model):
         CustomUser, on_delete=models.CASCADE, verbose_name="ФИО пользователя"
     )
     pickup_code = models.IntegerField(verbose_name="Код получения")
-    articles = models.CharField(max_length=255, verbose_name="Артикулы заказа", default="")
+    articles = models.CharField(
+        max_length=255, verbose_name="Артикулы заказа", default=""
+    )
     status = models.CharField(
         max_length=40, choices=STATUS_UNITS, verbose_name="Статус заказа"
     )
